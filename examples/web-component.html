@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BuildCanvas as a web component</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body { margin: 0; font: 14px system-ui, sans-serif; background: #f4f6f9; color: #1c2430; }
+      main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+      build-canvas { display: block; height: 620px; border: 1px solid #dde2ea; border-radius: 10px; overflow: hidden; }
+      pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; overflow: auto; max-height: 180px; }
+      button { height: 30px; padding: 0 12px; border-radius: 6px; border: 1px solid #c3ccd9; background: #fff; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>BuildCanvas as a web component</h1>
+      <p>No framework needed. The host page owns the scene document and decides where to store it.</p>
+      <build-canvas id="editor"></build-canvas>
+      <p>
+        <button id="save">Save to localStorage</button>
+        <button id="load">Load it back</button>
+        <button id="glb">Export 3D model</button>
+        <span id="status"></span>
+      </p>
+      <p>The last <code>change</code> event carried this document:</p>
+      <pre id="out">(edit something)</pre>
+    </main>
+
+    <script type="module">
+      import '../src/element.ts'; // in your app: import 'buildcanvas/element'
+
+      const editor = document.getElementById('editor');
+      const out = document.getElementById('out');
+      const status = (t) => (document.getElementById('status').textContent = t);
+
+      // Start with a small scene: one wall.
+      editor.value = {
+        schema: 'buildcanvas.scene', version: 1, unit: 'm', meta: { name: 'Hello' },
+        entities: [{ id: 'wall_1', type: 'arch.wall', x: 0, y: 0, z: 0, rotation: 0, params: {}, points: [[0, 0], [4, 0]] }],
+      };
+
+      editor.addEventListener('change', (e) => {
+        const doc = e.detail[0];
+        out.textContent = JSON.stringify(doc, null, 2).slice(0, 1200);
+      });
+
+      document.getElementById('save').onclick = () => {
+        localStorage.setItem('buildcanvas-demo', JSON.stringify(editor.getJson()));
+        status('Saved.');
+      };
+      document.getElementById('load').onclick = () => {
+        const raw = localStorage.getItem('buildcanvas-demo');
+        status(raw ? (editor.loadJson(JSON.parse(raw)).ok ? 'Loaded.' : 'Could not load.') : 'Nothing saved yet.');
+      };
+      document.getElementById('glb').onclick = async () => {
+        const glb = await editor.exportGlb();
+        status(`Built a ${(glb.byteLength / 1024).toFixed(0)} kB model.`);
+      };
+    </script>
+  </body>
+</html>

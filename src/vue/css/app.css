@@ -1,0 +1,215 @@
+/* BuildCanvas stylesheet. Compiled by Tailwind v4, then scoped under .bc-root by tools/scopeCss.ts so it
+   cannot touch the host page. Everything themeable is a --bc-* custom property. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@source '../..';
+@custom-variant dark (&:where(.bc-dark, .bc-dark *));
+
+@theme inline {
+  --font-sans: var(--bc-font);
+  --font-mono: var(--bc-mono);
+  --color-bg: var(--bc-bg);
+  --color-surface: var(--bc-surface);
+  --color-raised: var(--bc-raised);
+  --color-sunken: var(--bc-sunken);
+  --color-hover: var(--bc-hover);
+  --color-active: var(--bc-active);
+  --color-line: var(--bc-line);
+  --color-line-strong: var(--bc-line-strong);
+  --color-ink: var(--bc-ink);
+  --color-ink-2: var(--bc-ink-2);
+  --color-ink-3: var(--bc-ink-3);
+  --color-accent: var(--bc-accent);
+  --color-accent-soft: var(--bc-accent-soft);
+  --color-on-accent: var(--bc-on-accent);
+  --color-danger: var(--bc-danger);
+  --color-warn: var(--bc-warn);
+  --color-ok: var(--bc-ok);
+  --shadow-pop: var(--bc-shadow-pop);
+  --shadow-float: var(--bc-shadow-float);
+  --radius-ui: var(--bc-radius);
+  /* Tailwind's rounded-* sizes follow the editor's corner radius, so the theme editor changes every corner. At the
+     default of 6px they match Tailwind's own sizes. */
+  --radius-xs: calc(var(--bc-radius) * 0.333);
+  --radius-sm: calc(var(--bc-radius) * 0.667);
+  --radius-md: var(--bc-radius);
+  --radius-lg: calc(var(--bc-radius) * 1.333);
+  --radius-xl: calc(var(--bc-radius) * 2);
+  --radius-2xl: calc(var(--bc-radius) * 2.667);
+}
+
+@layer base {
+  .bc-root {
+    /* Typeface: Satoshi from Fontshare when it loads, otherwise the system UI font. Never bundled. */
+    --bc-font: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --bc-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+    --bc-radius: 6px;
+
+    /* Light theme (the default) */
+    --bc-bg: #f7f7f5;
+    --bc-surface: #fbfbfa;
+    --bc-raised: #ffffff;
+    --bc-sunken: #f1f1ef;
+    --bc-hover: rgb(55 53 47 / 0.06);
+    --bc-active: rgb(55 53 47 / 0.1);
+    --bc-line: rgb(55 53 47 / 0.09);
+    --bc-line-strong: rgb(55 53 47 / 0.18);
+    --bc-ink: #37352f;
+    --bc-ink-2: rgb(55 53 47 / 0.65);
+    --bc-ink-3: rgb(55 53 47 / 0.42);
+    --bc-accent: #2383e2;
+    --bc-accent-soft: rgb(35 131 226 / 0.12);
+    --bc-on-accent: #ffffff;
+    --bc-danger: #e03e3e;
+    --bc-warn: #cb912f;
+    --bc-ok: #0f9d6e;
+    --bc-shadow-pop: 0 0 0 1px rgb(15 15 15 / 0.05), 0 3px 6px rgb(15 15 15 / 0.1), 0 9px 24px rgb(15 15 15 / 0.2);
+    --bc-shadow-float: 0 0 0 1px rgb(15 15 15 / 0.06), 0 2px 4px rgb(15 15 15 / 0.06), 0 8px 20px rgb(15 15 15 / 0.08);
+
+    /* Canvas surfaces: plan paper, plan dots, 3D sky and ground, grid and edge lines. */
+    --bc-canvas: #ffffff;
+    --bc-dot: rgb(55 53 47 / 0.3);
+    --bc-dot-major: rgb(55 53 47 / 0.4);
+    --bc-3d-top: #f3f5f8;
+    --bc-3d-bottom: #e9edf2;
+    --bc-3d-ground: #eef0f3;
+    --bc-3d-grid: #c9ced6;
+    --bc-3d-edge: #1f2937;
+
+    /* Plan drawing palette, used by the component packs. */
+    --bc-p-ink: #2f3640;
+    --bc-p-line: #7a8494;
+    --bc-p-faint: #c0c7d2;
+    --bc-p-fill: #e6e9ee;
+    --bc-p-fill-2: #f1f3f6;
+    --bc-p-paper: #ffffff;
+    --bc-p-warm: #efe6da;
+    --bc-p-glass: #cfe6fb;
+    --bc-p-roof: #b4553c;
+    --bc-p-green: #7fb069;
+    --bc-p-green-2: #a9cf8e;
+    --bc-p-earth: #c7ad8d;
+    --bc-p-water: #8cc8ee;
+    --bc-p-cold: #3b82f6;
+    --bc-p-hot: #ef4444;
+    --bc-p-drain: #8b7355;
+    --bc-p-light: #e0a82e;
+
+    color: var(--bc-ink);
+    font-family: var(--bc-font);
+    font-size: 13px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    color-scheme: light;
+  }
+
+  .bc-root.bc-dark {
+    --bc-bg: #191919;
+    --bc-surface: #202020;
+    --bc-raised: #2b2b2b;
+    --bc-sunken: #151515;
+    --bc-hover: rgb(255 255 255 / 0.055);
+    --bc-active: rgb(255 255 255 / 0.1);
+    --bc-line: rgb(255 255 255 / 0.094);
+    --bc-line-strong: rgb(255 255 255 / 0.2);
+    --bc-ink: rgb(255 255 255 / 0.9);
+    --bc-ink-2: rgb(255 255 255 / 0.6);
+    --bc-ink-3: rgb(255 255 255 / 0.4);
+    --bc-accent: #4a9eed;
+    --bc-accent-soft: rgb(74 158 237 / 0.18);
+    --bc-on-accent: #0b1420;
+    --bc-danger: #ff7369;
+    --bc-warn: #e0b04a;
+    --bc-ok: #4dc59b;
+    --bc-shadow-pop: 0 0 0 1px rgb(255 255 255 / 0.09), 0 3px 6px rgb(0 0 0 / 0.3), 0 9px 24px rgb(0 0 0 / 0.5);
+    --bc-shadow-float: 0 0 0 1px rgb(255 255 255 / 0.08), 0 2px 4px rgb(0 0 0 / 0.3), 0 8px 20px rgb(0 0 0 / 0.4);
+
+    --bc-canvas: #1c1c1e;
+    --bc-dot: rgb(255 255 255 / 0.2);
+    --bc-dot-major: rgb(255 255 255 / 0.38);
+    --bc-3d-top: #26282c;
+    --bc-3d-bottom: #1a1b1e;
+    --bc-3d-ground: #202226;
+    --bc-3d-grid: #4a4e56;
+    --bc-3d-edge: #0b0d10;
+
+    --bc-p-ink: #cfd4dc;
+    --bc-p-line: #8a93a3;
+    --bc-p-faint: #4a5260;
+    --bc-p-fill: #2f343d;
+    --bc-p-fill-2: #262a31;
+    --bc-p-paper: #1c1c1e;
+    --bc-p-warm: #3a342b;
+    --bc-p-glass: #20384f;
+    --bc-p-roof: #d98a6e;
+    --bc-p-green: #4f7f45;
+    --bc-p-green-2: #3d6636;
+    --bc-p-earth: #6b5a44;
+    --bc-p-water: #2f6f9c;
+    --bc-p-cold: #60a5fa;
+    --bc-p-hot: #f87171;
+    --bc-p-drain: #a99172;
+    --bc-p-light: #e8b94a;
+    color-scheme: dark;
+  }
+
+  .bc-root ::selection { background: var(--bc-accent-soft); }
+  .bc-root *:focus { outline: none; }
+  .bc-root *:focus-visible { outline: 2px solid var(--bc-accent); outline-offset: 1px; }
+  .bc-root input[type='number']::-webkit-inner-spin-button,
+  .bc-root input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .bc-root input[type='number'] { -moz-appearance: textfield; appearance: textfield; }
+  .bc-root input[type='range'] { -webkit-appearance: none; appearance: none; background: transparent; }
+  .bc-root .bc-scroll { scrollbar-width: thin; scrollbar-color: var(--bc-line-strong) transparent; }
+  .bc-root .bc-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+  .bc-root .bc-scroll::-webkit-scrollbar-thumb { background: var(--bc-line-strong); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+  .bc-root .bc-checker {
+    background-image: conic-gradient(rgb(128 128 128 / 0.35) 25%, transparent 0 50%, rgb(128 128 128 / 0.35) 0 75%, transparent 0);
+    background-size: 8px 8px;
+  }
+  .bc-root .bc-range { height: 16px; cursor: pointer; --pct: 50%; }
+  .bc-root .bc-range::-webkit-slider-runnable-track {
+    height: 3px; border-radius: 3px;
+    background: linear-gradient(to right, var(--bc-accent) var(--pct), var(--bc-line-strong) var(--pct));
+  }
+  .bc-root .bc-range::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4.5px; border-radius: 50%;
+    background: #fff; border: 1px solid rgb(0 0 0 / 0.25); box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+  }
+  .bc-root .bc-range::-moz-range-track { height: 3px; border-radius: 3px; background: var(--bc-line-strong); }
+  .bc-root .bc-range::-moz-range-progress { height: 3px; border-radius: 3px; background: var(--bc-accent); }
+  .bc-root .bc-range::-moz-range-thumb {
+    width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 1px solid rgb(0 0 0 / 0.25); box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+  }
+  /* The root element's own layout lives here, not in utility classes: utilities are scoped to
+     descendants of .bc-root, so they cannot style the root itself. The editor fills its parent. */
+  .bc-root {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    overflow: hidden;
+    background: var(--bc-bg);
+    outline: none;
+    /* A size container: panels adapt to the space they are given, and position:fixed descendants
+       are placed relative to the editor, not the page. */
+    container-type: inline-size;
+    container-name: bcr;
+  }
+}
+
+@keyframes bc-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes bc-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bc-spin { to { transform: rotate(360deg); } }
+@utility animate-pop { animation: bc-pop 0.12s ease-out; }
+@utility animate-fade { animation: bc-fade 0.15s ease-out; }
+@utility animate-spin-slow { animation: bc-spin 1s linear infinite; }

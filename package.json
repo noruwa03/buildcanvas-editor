@@ -1,0 +1,112 @@
+{
+  "name": "@buildcanvas/editor",
+  "version": "0.1.0",
+  "description": "An embeddable editor for Vue 3 and any other framework: plan and 3D views of buildings (multi-storey, roofs, electrics, plumbing, pool, landscape), mechanical parts and oil and gas well sites, with colours, themes, drawing import and headless 3D export.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./element": {
+      "types": "./dist/types/element.d.ts",
+      "import": "./dist/element.js"
+    },
+    "./headless": {
+      "types": "./dist/types/headless.d.ts",
+      "import": "./dist/headless.js"
+    },
+    "./standalone": {
+      "types": "./dist/types/standalone.d.ts",
+      "import": "./dist/standalone.js"
+    }
+  },
+  "sideEffects": [
+    "./dist/*.js",
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "samples",
+    "docs",
+    "README.md",
+    "THIRD_PARTY.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "vue",
+    "three",
+    "3d",
+    "editor",
+    "floor-plan",
+    "cad",
+    "bim",
+    "embeddable",
+    "web-component",
+    "oil-and-gas",
+    "petroleum",
+    "wellbore",
+    "architecture",
+    "tailwindcss",
+    "lucide"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "vite build && vite build --config vite.standalone.config.ts && vue-tsc -p tsconfig.build.json",
+    "build:demo": "vite build --config vite.demo.config.ts"
+  },
+  "peerDependencies": {
+    "three": "^0.187.0",
+    "vue": "^3.5.0",
+    "@types/three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/pngjs": "^6.0.5",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "lucide": "^1.82.0",
+    "pngjs": "^7.0.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.187.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.0",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.46",
+    "vue-tsc": "^3.3.14"
+  },
+  "types": "./dist/types/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "element": [
+        "./dist/types/element.d.ts"
+      ],
+      "headless": [
+        "./dist/types/headless.d.ts"
+      ],
+      "standalone": [
+        "./dist/types/standalone.d.ts"
+      ]
+    }
+  },
+  "peerDependenciesMeta": {
+    "vue": {
+      "optional": true
+    },
+    "three": {
+      "optional": true
+    },
+    "@types/three": {
+      "optional": true
+    }
+  }
+}

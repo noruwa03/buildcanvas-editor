@@ -1,0 +1,27 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "dist/types",
+    "rootDir": "src",
+    "allowImportingTsExtensions": true,
+    "types": [
+      "vite/client",
+      "node"
+    ]
+  },
+  "include": [
+    "src/index.ts",
+    "src/element.ts",
+    "src/standalone.ts",
+    "src/headless.ts",
+    "src/shims.d.ts"
+  ],
+  "exclude": [
+    "src/demo/**",
+    "test/**",
+    "tools/**"
+  ]
+}

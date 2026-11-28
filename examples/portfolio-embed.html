@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A modern Benin house, in 3D</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        --cream: #f6efe4;
+        --brass: #b08a3e;
+        --coral: #d4553a;
+        --earth: #5a2e1f;
+        --ink: #2a1f17;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.55 Georgia, 'Times New Roman', serif; }
+      main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 64px; }
+      h1 { margin: 0 0 8px; font-size: clamp(28px, 4.2vw, 46px); line-height: 1.08; font-weight: 600; color: var(--earth); }
+      .lead { max-width: 62ch; margin: 0 0 22px; }
+      .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+      .tabs button {
+        height: 38px; padding: 0 16px; border: 1.5px solid var(--brass); border-radius: 999px; background: transparent;
+        color: var(--earth); font: 600 14px/1 system-ui, sans-serif; cursor: pointer;
+      }
+      .tabs button:hover { background: rgba(176, 138, 62, 0.14); }
+      .tabs button[aria-pressed='true'] { background: var(--earth); border-color: var(--earth); color: var(--cream); }
+      .tabs button:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+      .frame { border: 2px solid var(--brass); border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 7px rgba(176, 138, 62, 0.16); background: #fff; }
+      /* The editor fills the width of its container and needs a height. */
+      build-canvas { display: block; height: min(72vh, 660px); min-height: 380px; }
+      h2 { margin: 28px 0 8px; font-size: 18px; color: var(--earth); }
+      pre { margin: 0; padding: 14px 16px; overflow: auto; border-radius: 10px; background: #24160f; color: #f1e3c8; font: 13px/1.6 ui-monospace, Menlo, Consolas, monospace; }
+      .note { margin-top: 10px; font-size: 14px; color: #6b5646; max-width: 70ch; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>A modern Benin courtyard house</h1>
+      <p class="lead">
+        Drag to turn it, scroll to come closer, and use the floor buttons to step up the levels. Hide the roofs to look
+        inside. The same scene works as a plan, and one tap makes the whole thing yours to change.
+      </p>
+
+      <div class="tabs" role="group" aria-label="What visitors can do">
+        <button type="button" data-view="3d" aria-pressed="true">Walk around in 3D</button>
+        <button type="button" data-view="plan" aria-pressed="false">Floor plan</button>
+        <button type="button" data-view="edit" aria-pressed="false">Make it yours</button>
+      </div>
+
+      <div class="frame" id="frame"></div>
+
+      <h2>The tag for this view</h2>
+      <pre id="tag"></pre>
+      <p class="note">
+        On your own site, load the editor once with
+        <code>&lt;script type="module" src="/vendor/buildcanvas/standalone.js"&gt;&lt;/script&gt;</code>
+        and put the scene file (<code>samples/benin-modern-house.json</code>, or one you exported) where <code>src</code> points.
+        In the last view a visitor's changes stay in their browser for 30 days, and a returning visitor gets them back. Nothing is sent anywhere.
+      </p>
+    </main>
+
+    <script type="module">
+      import '../src/standalone.ts'; // on your site: <script type="module" src="/vendor/buildcanvas/standalone.js">
+
+      const frame = document.getElementById('frame');
+      const tag = document.getElementById('tag');
+
+      // The recipe for a portfolio is the first one: the scene file, 3D only, view only, no panels and no top bar.
+      // A visitor can look, turn, zoom and switch floors, and cannot change anything.
+      // Each button below makes a fresh editor with different attributes, as a page of your own would choose them once.
+      const SCENE = { src: '/samples/benin-modern-house.json', 'storage-key': 'portfolio-house' };
+      // A house viewer does not need the well site tools. Leaving the oil and gas (and mechanical) packs out also removes the
+      // Surface / Subsurface buttons from the 3D toolbar. A list cannot be an attribute, so it is set as a property.
+      const PACKS = ['arch', 'struct', 'elec', 'plumb', 'leisure', 'land'];
+      const VIEWS = {
+        '3d': { ...SCENE, layouts: '3d', readonly: '', 'insert-panel': 'off', 'detail-panel': 'off', 'top-bar': 'off' },
+        plan: { ...SCENE, layouts: 'plan', readonly: '', 'insert-panel': 'off', 'detail-panel': 'off', 'top-bar': 'off' },
+        edit: { ...SCENE, layouts: 'split, 3d', layout: 'split', 'insert-panel': 'closed' },
+      };
+
+      function show(attrs) {
+        const lines = Object.entries(attrs).map(([n, v]) => (v === '' ? '  ' + n : `  ${n}="${v}"`));
+        tag.textContent = '<build-canvas\n' + lines.join('\n') + '\n></build-canvas>\n\n// optional, and it is a property, not an attribute:\neditor.domains = ' + JSON.stringify(PACKS) + ';';
+      }
+
+      function setView(name) {
+        const editor = document.createElement('build-canvas');
+        for (const [attr, value] of Object.entries(VIEWS[name])) editor.setAttribute(attr, value);
+        editor.domains = PACKS;
+        editor.addEventListener('load-error', (e) => console.warn('BuildCanvas could not load the scene:', e.detail[0]));
+        frame.replaceChildren(editor);
+        for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-pressed', String(b.dataset.view === name));
+        show(VIEWS[name]);
+      }
+
+      for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => setView(b.dataset.view));
+      setView('3d');
+    </script>
+  </body>
+</html>
