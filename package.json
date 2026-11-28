@@ -4,7 +4,10 @@
   "description": "An embeddable editor for Vue 3 and any other framework: plan and 3D views of buildings (multi-storey, roofs, electrics, plumbing, pool, landscape), mechanical parts and oil and gas well sites, with colours, themes, drawing import and headless 3D export.",
   "license": "MIT",
   "type": "module",
-  "private": true,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "exports": {
